@@ -1,0 +1,30 @@
+var pool_size = 20;
+var idle_timeout = 300;
+var max_retries = 3;
+var backoff_base = 500;
+
+{
+  database -> {
+    postgres -> {
+      port -> 5432.
+      pool -> {
+        size -> pool_size.
+        idle_timeout -> idle_timeout.
+        max_overflow -> ?[- pool_size 5].
+        hard_cap -> ?[* pool_size 2].
+      }.
+      retry -> {
+        attempts -> ?[min 5 max_retries].
+        backoff_ms -> ?[* max_retries backoff_base].
+        jitter_ms -> ?[- backoff_base 250].
+      }.
+    }.
+    cache -> {
+      redis -> {
+        port -> 6379.
+        ttl -> ?[+ idle_timeout 60].
+        max_memory_mb -> 512.
+      }.
+    }.
+  }.
+}

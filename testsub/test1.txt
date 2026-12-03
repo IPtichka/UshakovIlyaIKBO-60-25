@@ -1,0 +1,16 @@
+var base = 10;
+var timeout = ?[+ base 5];
+var workers = ?[min 8 timeout];
+
+{
+  port -> ?[+ 8000 base].
+  worker_count -> workers.
+  limits -> {
+    max_conn -> ?[* timeout 2].
+    min_free -> ?[- base 3].
+    six_seven_per -> ?[min timeout base].
+    nested -> {
+      retry -> ?[min 3 workers].
+    }.
+  }.
+}

@@ -1,0 +1,29 @@
+var base_width = 1920;
+var base_height = 1080;
+var target_fps = 60;
+var pixels = ?[* base_width base_height];
+
+{
+  graphics -> {
+    resolution -> {
+      width -> base_width.
+      height -> base_height.
+    }.
+    framerate -> {
+      target -> target_fps.
+      vsync -> 1.
+      max_fps -> ?[* target_fps 2].
+    }.
+    quality -> {
+      shadows -> 2.
+      aa_samples -> ?[min 4 base_width].
+      max_draw_distance -> ?[* base_height 2].
+      total_pixels -> pixels.
+    }.
+  }.
+  audio -> {
+    sample_rate -> 48000.
+    channels -> 2.
+    master_volume -> 80.
+  }.
+}
